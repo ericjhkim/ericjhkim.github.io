@@ -5,14 +5,52 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Eric Jihun Kim</title>
+    <meta name="description"
+        content="Eric Jihun Kim — aerospace engineer, PhD researcher, and RCAF Aerospace Engineering Officer working on multi-agent UAV control, cooperative localization, and swarm algorithms." />
+    <link rel="canonical" href="https://www.ericjhkim.com/" />
+    <meta name="theme-color" content="#121212" />
+
+    <!-- Link previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.ericjhkim.com/" />
+    <meta property="og:title" content="Eric Jihun Kim" />
+    <meta property="og:description"
+        content="Aerospace engineer and PhD researcher in multi-agent UAV control, cooperative localization, and swarm algorithms." />
+    <meta property="og:image" content="https://www.ericjhkim.com/web-app-manifest-512x512.png" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;600;700&family=Source+Code+Pro:wght@400;600;700&display=swap"
         rel="stylesheet">
-	<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-	<link rel="shortcut icon" href="/favicon.ico" />
-	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-	<link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Eric Jihun Kim",
+        "url": "https://www.ericjhkim.com/",
+        "jobTitle": "Aerospace Engineering Officer",
+        "affiliation": [
+            { "@type": "Organization", "name": "Royal Canadian Air Force" },
+            { "@type": "CollegeOrUniversity", "name": "Queen's University" }
+        ],
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Royal Military College of Canada" },
+        "knowsAbout": ["Multi-agent systems", "UAV control", "Cooperative localization", "Swarm algorithms", "Neuroevolution", "Reinforcement learning"],
+        "sameAs": [
+            "https://www.linkedin.com/in/eric-jihun-kim-220889213",
+            "https://github.com/ericjhkim",
+            "https://www.researchgate.net/profile/Eric_Kim9"
+        ]
+    }
+    </script>
+
     <style>
         html,
         body {
@@ -21,7 +59,6 @@
         }
 
         body {
-            margin: 0;
             font-family: 'Encode Sans', sans-serif;
             background-color: #121212;
             color: #e0e0e0;
@@ -38,8 +75,9 @@
         header {
             position: sticky;
             top: 0;
-            background: rgba(18, 18, 18, 0.95);
-            backdrop-filter: blur(4px);
+            background: rgba(18, 18, 18, 0.9);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
             text-align: center;
             padding: 1rem 0;
             z-index: 10;
@@ -53,24 +91,25 @@
             font-weight: 400;
         }
 
-        @media (max-width: 600px) {
-            header h1 {
-                font-size: 1.6rem;
-            }
+        /* Scrolls sideways on narrow screens instead of disappearing */
+        nav {
+            white-space: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
 
-            #navbar {
-                display: none;
-            }
+        nav::-webkit-scrollbar {
+            display: none;
         }
 
         nav a {
             margin: 0 1rem;
-            text-decoration: none;
             color: #bbb;
         }
 
         nav a:hover {
             color: #fff;
+            text-decoration: none;
         }
 
         .social-bar {
@@ -81,22 +120,17 @@
         .social-bar a {
             margin: 0 0.5rem;
             color: #bbb;
-            text-decoration: none;
+            transition: color 0.2s ease;
         }
 
         .social-bar a:hover {
             color: #fff;
-        }
-
-        .social-bar a {
-            margin: 0 0.5rem;
             text-decoration: none;
-            transition: color 0.2s ease;
         }
 
         section {
             padding: 2rem 0;
-            scroll-margin-top: 80px;
+            scroll-margin-top: 130px;
         }
 
         h2 {
@@ -116,6 +150,48 @@
 
         .muted {
             color: #b5b5b5;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.6rem;
+            }
+
+            nav a {
+                margin: 0 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            section {
+                scroll-margin-top: 105px;
+            }
+        }
+
+        /* Items with extra detail: dotted underline hints there's more on hover/tap */
+        .hoverable {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dotted rgba(138, 226, 226, 0.35);
+        }
+
+        .hoverable:focus-visible {
+            outline: 2px solid #8ae2e2;
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+
+        /* Descriptions live in the page (indexed by search engines, read by screen
+           readers) but are shown visually through the hover card / modal. */
+        .desc {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         /* Anchored hover card (desktop) */
@@ -149,30 +225,19 @@
             margin: 0 0 .5rem 0;
         }
 
-        .hoverable {
-            position: relative;
-        }
-
-        /* Modal (mobile) */
+        /* Modal (touch devices) */
         .modal-root {
             position: fixed;
             inset: 0;
             display: none;
-            /* hidden by default */
-            z-index: 1000;
-
-            /* Center with flex so it's always true-viewport centered */
-            display: none;
             align-items: center;
             justify-content: center;
-
-            /* iOS viewport quirks */
+            z-index: 1000;
             min-height: 100dvh;
         }
 
         .modal-root.open {
             display: flex;
-            /* show + center */
         }
 
         .modal-backdrop {
@@ -183,16 +248,13 @@
             backdrop-filter: blur(2px);
         }
 
-        /* The card no longer uses absolute + translate; it sits in the flex center */
         .modal-card {
             position: relative;
             width: 100%;
             max-width: 640px;
             max-height: 80vh;
             overflow: auto;
-
             margin: 0 1rem;
-            /* breathing room on tiny screens */
             background: #1e1e1e;
             border: 1px solid #2a2a2a;
             border-radius: 8px;
@@ -205,6 +267,7 @@
             font-weight: 600;
             font-size: 1.1rem;
             margin: 0 0 .25rem 0;
+            padding-right: 1.5rem;
         }
 
         .modal-subtitle {
@@ -233,15 +296,27 @@
         .modal-close:hover {
             color: #fff;
         }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem 3rem;
+            font-size: .85rem;
+            color: #8a8a8a;
+        }
+
+        footer p {
+            margin: .25rem 0;
+        }
     </style>
 </head>
 
 <body>
     <header>
         <h1>Eric Jihun Kim.</h1>
-        <nav id="navbar">
+        <nav id="navbar" aria-label="Sections">
             <a href="#about">About</a>
             <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
             <a href="#research">Research</a>
             <a href="#projects">Projects</a>
             <a href="#awards">Awards</a>
@@ -249,21 +324,17 @@
         </nav>
     </header>
 
-    <div class="container">
+    <main class="container">
         <div class="social-bar">
-            <a href="https://www.linkedin.com/in/eric-jihun-kim-220889213" target="_blank" rel="noopener"
-                class="linkedin">LinkedIn</a>
-            <a href="https://github.com/ericjhkim" target="_blank" rel="noopener" class="github">GitHub</a>
-            <a href="https://www.researchgate.net/profile/Eric_Kim9" target="_blank" rel="noopener"
-                class="researchgate">ResearchGate</a>
+            <a href="https://www.linkedin.com/in/eric-jihun-kim-220889213" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/ericjhkim" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.researchgate.net/profile/Eric_Kim9" target="_blank" rel="noopener">ResearchGate</a>
         </div>
 
         <section id="about">
             <h2>About</h2>
-            <p>Aerospace engineer and PhD researcher specialized in autonomous control systems. Aerospace Engineering
-                Officer in the Royal Canadian Air Force.</p>
-            <p>Research focuses on multi-agent control algorithms for UAVs, including neural-network trajectory planning
-                and guidance, cooperative localization, and swarm algorithms.</p>
+            <p>Aerospace engineer and PhD researcher specialized in autonomous control systems.</p>
+            <p>Research focuses on multi-agent control algorithms for UAVs, including motion-based communication, cooperative localization, and swarm algorithms.</p>
             <p><span class="muted">Skills:</span> Optimization · Control systems · Nonlinear control · Reinforcement
                 learning · Deep learning</p>
             <p><span class="muted">Tools:</span> Python · MATLAB · C++ · Ardupilot</p>
@@ -273,35 +344,61 @@
             <h2>Experience</h2>
             <ul>
                 <li>
-                    <span class="hoverable" data-title="Systems Engineer"
-                        data-subtitle="414 Electronic Warfare Support Squadron · Ottawa, ON · Jul 2023 – Current"
-                        data-hover="System Engineer with 414 Electronic Warfare Support Squadron of the Royal Canadian Air Force. Maritime fleet specialist for the CH148 Cyclone helicopter's AN/ALQ-230 Electronic Support Measures (ESM) and Radar Warning Receiver (RWR) systems, as well as the CP140 Aurora patrol aircraft's AN/ALQ-507 ESM platform. Responsible for the design, implementation, and test of mission data loads, the maintenance, testing, and evaluation of system performance, and post-flight data analysis.">
-                        <strong>Systems Engineer</strong> | 414 Electronic Warfare Support Squadron | Ottawa, ON <span
-                            class="muted">| July 2023 – Current</span>
+                    <span class="hoverable" tabindex="0" data-title="Capability Development Officer"
+                        data-subtitle="Ottawa, ON · Jul 2026 – Present">
+                        <strong>Capability Development Officer</strong> | Ottawa, ON
+                        <span class="muted">| Jul 2026 – Present</span>
+                        <span class="desc">Lead the identification, evaluation, and delivery of emerging technologies
+                            for specialized defence applications. Translate complex operational needs into clear
+                            technical requirements, manage projects from concept through implementation, and coordinate
+                            stakeholders across government, industry, and technical organizations. Build strategic
+                            relationships with technology partners and support collaborative initiatives that accelerate
+                            the adoption of innovative capabilities.</span>
                     </span>
                 </li>
                 <li>
-                    <span class="hoverable" tabindex="0" data-title="Aerospace Engineering Officer Basic Course"
-                        data-subtitle="CFB Borden · Borden, ON · May 2022 – July 2023"
-                        data-hover="Aerospace engineering officer trade course in the RCAF.">
-                        <strong>Aerospace Engineering Officer Basic Course</strong> | CFB Borden | Borden, ON <span
-                            class="muted">| May 2022 – July 2023</span>
+                    <span class="hoverable" tabindex="0" data-title="Systems Engineer"
+                        data-subtitle="414 Electronic Warfare Support Squadron · Ottawa, ON · Jul 2023 – Jul 2026">
+                        <strong>Systems Engineer</strong> | 414 Electronic Warfare Support Squadron | Ottawa, ON
+                        <span class="muted">| Jul 2023 – Jul 2026</span>
+                        <span class="desc">Systems Engineer with 414 Electronic Warfare Support Squadron of the Royal
+                            Canadian Air Force. Maritime fleet specialist for the CH148 Cyclone helicopter's AN/ALQ-230
+                            Electronic Support Measures (ESM) and Radar Warning Receiver (RWR) systems, as well as the
+                            CP140 Aurora patrol aircraft's AN/ALQ-507 ESM platform. Responsible for the design,
+                            implementation, and test of mission data loads, the maintenance, testing, and evaluation of
+                            system performance, and post-flight data analysis.</span>
                     </span>
                 </li>
+                <li>
+                    <span class="hoverable" tabindex="0" data-title="Aerospace Engineering Officer Course"
+                        data-subtitle="CFB Borden · Borden, ON · May 2022 – Jul 2023">
+                        <strong>Aerospace Engineering Officer Course</strong> | CFB Borden | Borden, ON
+                        <span class="muted">| May 2022 – Jul 2023</span>
+                        <span class="desc">Aerospace engineering officer trade course in the RCAF.</span>
+                    </span>
+                </li>
+            </ul>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <ul>
                 <li>
                     <span class="hoverable" tabindex="0" data-title="M.A.Sc. Aeronautical Engineering"
-                        data-subtitle="Royal Military College of Canada · Kingston, ON · Sep 2020 – May 2022"
-                        data-hover="Primary research centered on applying artificial neural networks for autonomous flight.">
+                        data-subtitle="Royal Military College of Canada · Kingston, ON · Sep 2020 – May 2022">
                         <strong>M.A.Sc. Aeronautical Engineering</strong> | Royal Military College of Canada | Kingston,
                         ON <span class="muted">| Sep 2020 – May 2022</span>
+                        <span class="desc">Primary research centered on applying artificial neural networks for
+                            autonomous flight.</span>
                     </span>
                 </li>
                 <li>
                     <span class="hoverable" tabindex="0" data-title="B.Eng. Electrical Engineering"
-                        data-subtitle="Royal Military College of Canada · Kingston, ON · Sep 2016 – May 2020"
-                        data-hover="Undergraduate thesis: SDR-based MIMO image transmission communications system.">
+                        data-subtitle="Royal Military College of Canada · Kingston, ON · Sep 2016 – May 2020">
                         <strong>B.Eng. Electrical Engineering</strong> | Royal Military College of Canada | Kingston, ON
                         <span class="muted">| Sep 2016 – May 2020</span>
+                        <span class="desc">Undergraduate thesis: SDR-based MIMO image transmission communications
+                            system.</span>
                     </span>
                 </li>
             </ul>
@@ -311,53 +408,72 @@
             <h2>Research</h2>
             <ul>
                 <li>
-                    <span class="hoverable" data-title="Multi-Agent Flocking Sandbox"
-                        data-subtitle="Queen's University · 2025"
-                        data-hover="A modular simulation environment for testing and comparing swarm connectivity-maintenance strategies. Implements Laplacian-based, spring-augmented, neuroevolutionary, and geometric PD controllers with unified visualization.">
+                    <span class="hoverable" tabindex="0" data-title="Multi-Agent Flocking Sandbox"
+                        data-subtitle="Queen's University · 2025">
                         Multi-Agent Flocking Sandbox | PhD Research 2025
+                        <span class="desc">A modular simulation environment for testing and comparing swarm
+                            connectivity-maintenance strategies. Implements Laplacian-based, spring-augmented,
+                            neuroevolutionary, and geometric PD controllers with unified visualization.</span>
                     </span>
-                    | <a href="https://github.com/ericjhkim/flocking_sandbox" target="_blank" rel="noopener">Link</a>
+                    | <a href="https://github.com/ericjhkim/flocking_sandbox" target="_blank" rel="noopener">Code</a>
                 </li>
                 <li>
-                    <span class="hoverable" data-title="Trilateration-Based Cooperative Localization"
-                        data-subtitle="Queen's University · 2025"
-                        data-hover="Cascaded Kalman filtering integrates IMU mechanization with GNSS and neighbor-estimated states for robust formation flight under GNSS degradation.">
+                    <span class="hoverable" tabindex="0"
+                        data-title="Trilateration-Based Cooperative Localization for Multi-Agent Systems During GNSS Degradation"
+                        data-subtitle="Queen's University · 2025">
                         Trilateration-Based Cooperative Localization for Multi-Agent Systems During GNSS Degradation |
-                        Queen's University 2023
+                        Queen's University 2025
+                        <span class="desc">Cascaded Kalman filtering integrates IMU mechanization with GNSS and
+                            neighbor-estimated states for robust formation flight under GNSS degradation.</span>
                     </span>
-                    | <a href="public/coop_localization_kim.pdf" target="_blank" rel="noopener">Link</a>
+                    | <a href="public/coop_localization_kim.pdf" target="_blank" rel="noopener">PDF</a>
                 </li>
                 <li>
-                    <span class="hoverable" data-title="Robust Neurocontrol for Autonomous Dynamic Soaring"
-                        data-subtitle="AIAA JGCD · 2023"
-                        data-hover="NEAT with domain randomization to train robust neurocontrollers that exploit wind phenomena for sustained dynamic soaring under uncertainty.">
+                    <span class="hoverable" tabindex="0" data-title="Robust Neurocontrol for Autonomous Dynamic Soaring"
+                        data-subtitle="AIAA Journal of Guidance, Control, and Dynamics · 2023">
                         Robust Neurocontrol for Autonomous Dynamic Soaring | AIAA JGCD 2023
+                        <span class="desc">NEAT with domain randomization to train robust neurocontrollers that exploit
+                            wind phenomena for sustained dynamic soaring under uncertainty.</span>
                     </span>
-                    | <a href="https://arc.aiaa.org/doi/full/10.2514/1.G006803" target="_blank" rel="noopener">Link</a>
+                    | <a href="https://arc.aiaa.org/doi/full/10.2514/1.G006803" target="_blank" rel="noopener">DOI</a>
                 </li>
                 <li>
-                    <span class="hoverable" data-title="Robust Neurocontrol (Conference)"
-                        data-subtitle="AIAA SciTech · 2022"
-                        data-hover="Neuroevolutionary strategy for simple, robust SUAV controllers capable of dynamic soaring in stochastic environments.">
+                    <span class="hoverable" tabindex="0"
+                        data-title="Robust Neurocontrol for Autonomous Dynamic Soaring (Conference)"
+                        data-subtitle="AIAA SciTech Forum · 2022">
                         Robust Neurocontrol for Autonomous Dynamic Soaring | AIAA SciTech 2022
+                        <span class="desc">Neuroevolutionary strategy for simple, robust SUAV controllers capable of
+                            dynamic soaring in stochastic environments.</span>
                     </span>
-                    | <a href="public/STEC_22.pdf" target="_blank" rel="noopener">Link</a>
+                    | <a href="public/STEC_22.pdf" target="_blank" rel="noopener">PDF</a>
                 </li>
                 <li>
-                    <span class="hoverable" data-title="Neuroevolutionary Control for Autonomous Soaring"
-                        data-subtitle="MDPI Aerospace · 2021"
-                        data-hover="NEAT-trained controllers for sustained dynamic and thermal soaring; interpretable models suitable for real-time SUAV deployment.">
+                    <span class="hoverable" tabindex="0" data-title="Robust Neurocontrol for Autonomous Soaring"
+                        data-subtitle="M.A.Sc. Thesis · Royal Military College of Canada · 2022">
+                        Robust Neurocontrol for Autonomous Soaring | M.A.Sc. Thesis 2022
+                        <span class="desc">Uses the Neuroevolution of Augmenting Topologies (NEAT) algorithm to train
+                            efficient, robust neurocontrollers that fly a simulated small UAV along sustainable soaring
+                            trajectories under varying initial states and stochastic environmental conditions.</span>
+                    </span>
+                    | <a href="public/THESIS_MASc_22.pdf" target="_blank" rel="noopener">PDF</a>
+                </li>
+                <li>
+                    <span class="hoverable" tabindex="0" data-title="Neuroevolutionary Control for Autonomous Soaring"
+                        data-subtitle="MDPI Aerospace · 2021">
                         Neuroevolutionary Control for Autonomous Soaring | MDPI Aerospace 2021
+                        <span class="desc">NEAT-trained controllers for sustained dynamic and thermal soaring;
+                            interpretable models suitable for real-time SUAV deployment.</span>
                     </span>
-                    | <a href="https://www.mdpi.com/2226-4310/8/9/267" target="_blank" rel="noopener">Link</a>
+                    | <a href="https://www.mdpi.com/2226-4310/8/9/267" target="_blank" rel="noopener">Paper</a>
                 </li>
                 <li>
-                    <span class="hoverable" data-title="Image Transmission Using an SDR Based MIMO System"
-                        data-subtitle="B.Eng. Thesis · 2020"
-                        data-hover="2×2 SDR MIMO link using OSTBC and Q/BPSK in Simulink; custom protocol for reliable JPEG transmission.">
+                    <span class="hoverable" tabindex="0" data-title="Image Transmission Using an SDR Based MIMO System"
+                        data-subtitle="B.Eng. Thesis · Royal Military College of Canada · 2020">
                         Image Transmission Using an SDR Based MIMO System | B.Eng. Thesis 2020
+                        <span class="desc">2×2 SDR MIMO link using OSTBC and Q/BPSK in Simulink; custom protocol for
+                            reliable JPEG transmission.</span>
                     </span>
-                    | <a href="public/THESIS_BEng_20.pdf" target="_blank" rel="noopener">Link</a>
+                    | <a href="public/THESIS_BEng_20.pdf" target="_blank" rel="noopener">PDF</a>
                 </li>
             </ul>
         </section>
@@ -366,38 +482,43 @@
             <h2>Projects</h2>
             <ul>
                 <li>
-                    <span class="hoverable" data-title="CAF Policy AI Tool" data-subtitle="2023 – Present"
-                        data-hover="Public-domain CAF policy Q&A, memo generation, and admin acceleration via LLM workflows.">
-                        CAF Policy AI Tool | 2023
+                    <span class="hoverable" tabindex="0" data-title="CAF Policy AI Tool" data-subtitle="2023 – Present">
+                        CAF Policy AI Tool | 2023 – Present
+                        <span class="desc">Public-domain CAF policy Q&amp;A, memo generation, and admin acceleration via
+                            LLM workflows.</span>
                     </span>
-                    | <a href="https://www.cafpolicy.ca/" target="_blank" rel="noopener">Link</a>
+                    | <a href="https://www.cafpolicy.ca/" target="_blank" rel="noopener">Site</a>
                 </li>
                 <li>
-                    <span class="hoverable" tabindex="0" data-title="Deep Learning Soaring" data-subtitle="2022"
-                        data-hover="PPO-trained 3-DOF flight model performing autonomous dynamic soaring in simulation.">
+                    <span class="hoverable" tabindex="0" data-title="Deep Learning Soaring" data-subtitle="2022">
                         Deep Learning Soaring | 2022
+                        <span class="desc">PPO-trained 3-DOF flight model performing autonomous dynamic soaring in
+                            simulation.</span>
                     </span>
                 </li>
                 <li>
-                    <span class="hoverable" data-title="MatFlightViz" data-subtitle="2021"
-                        data-hover="3DOF trajectory renderer against STL meshes with GIF/AVI export for analysis.">
+                    <span class="hoverable" tabindex="0" data-title="MatFlightViz" data-subtitle="2021">
                         MatFlightViz | 2021
+                        <span class="desc">3-DOF trajectory renderer against STL meshes with GIF/AVI export for
+                            analysis.</span>
                     </span>
-                    | <a href="https://github.com/ericjhkim/MatFlightViz" target="_blank" rel="noopener">Link</a>
+                    | <a href="https://github.com/ericjhkim/MatFlightViz" target="_blank" rel="noopener">Code</a>
                 </li>
                 <li>
-                    <span class="hoverable" data-title="CartPole-RL" data-subtitle="2020"
-                        data-hover="Multiple RL algorithms for cart–pole stabilization with a custom environment and visualization toolkit.">
+                    <span class="hoverable" tabindex="0" data-title="CartPole-RL" data-subtitle="2020">
                         CartPole-RL | 2020
+                        <span class="desc">Multiple RL algorithms for cart–pole stabilization with a custom environment
+                            and visualization toolkit.</span>
                     </span>
-                    | <a href="https://github.com/ericjhkim/CartPole-RL" target="_blank" rel="noopener">Link</a>
+                    | <a href="https://github.com/ericjhkim/CartPole-RL" target="_blank" rel="noopener">Code</a>
                 </li>
                 <li>
-                    <span class="hoverable" data-title="Nano-Bot" data-subtitle="2020"
-                        data-hover="Two-wheel inverted pendulum robot (Arduino, IMU, encoders) stabilized via PID.">
+                    <span class="hoverable" tabindex="0" data-title="Nano-Bot" data-subtitle="2020">
                         Nano-Bot | 2020
+                        <span class="desc">Two-wheel inverted pendulum robot (Arduino, IMU, encoders) stabilized via
+                            PID.</span>
                     </span>
-                    | <a href="https://github.com/ericjhkim/Nano-Bot" target="_blank" rel="noopener">Link</a>
+                    | <a href="https://github.com/ericjhkim/Nano-Bot" target="_blank" rel="noopener">Code</a>
                 </li>
             </ul>
         </section>
@@ -406,69 +527,86 @@
             <h2>Awards</h2>
             <ul>
                 <li><span class="hoverable" tabindex="0" data-title="RCAF Foundation Student Scholarship"
-                        data-subtitle="RCAF Foundation · 2021/08"
-                        data-hover="Offered to post-secondary students in STEM areas of study who are planning future careers in the fields of either Aviation or Aerospace.">
-                        RCAF Foundation Student Scholarship | RCAF Foundation | 2021/08
+                        data-subtitle="RCAF Foundation · Aug 2021">
+                        RCAF Foundation Student Scholarship | RCAF Foundation | Aug 2021
+                        <span class="desc">Offered to post-secondary students in STEM areas of study who are planning
+                            future careers in the fields of either Aviation or Aerospace.</span>
                     </span></li>
 
                 <li><span class="hoverable" tabindex="0" data-title="Departmental Medal in Electrical Engineering"
-                        data-subtitle="RMC · 2020/08"
-                        data-hover="Awarded to the graduating student standing highest in the programme, providing an overall average of A- or better.">
-                        Departmental Medal in Electrical Engineering | RMC | 2020/08
+                        data-subtitle="RMC · Aug 2020">
+                        Departmental Medal in Electrical Engineering | RMC | Aug 2020
+                        <span class="desc">Awarded to the graduating student standing highest in the programme,
+                            providing an overall average of A- or better.</span>
                     </span></li>
 
                 <li><span class="hoverable" tabindex="0"
                         data-title="Ontario Professional Engineers Gold Medal for Academic Achievement"
-                        data-subtitle="OPEF · 2020/08"
-                        data-hover="Awarded each year to the engineering student with the highest academic standing in the final year.">
-                        Ontario Professional Engineers Gold Medal for Academic Achievement | OPEF | 2020/08
+                        data-subtitle="OPEF · Aug 2020">
+                        Ontario Professional Engineers Gold Medal for Academic Achievement | OPEF | Aug 2020
+                        <span class="desc">Awarded each year to the engineering student with the highest academic
+                            standing in the final year.</span>
                     </span></li>
 
-                <li><span class="hoverable" tabindex="0" data-title="Canadian Forces Engineering Prize - Silver Plate"
-                        data-subtitle="RMC · 2020/08"
-                        data-hover="Awarded to the best graduating cadet enrolled in a military engineering occupation, based on high standards of proficiency in each of the four pillars of the RMC programme.">
-                        Canadian Forces Engineering Prize | Silver Plate | RMC | 2020/08
+                <li><span class="hoverable" tabindex="0" data-title="Canadian Forces Engineering Prize (Silver Plate)"
+                        data-subtitle="RMC · Aug 2020">
+                        Canadian Forces Engineering Prize (Silver Plate) | RMC | Aug 2020
+                        <span class="desc">Awarded to the best graduating cadet enrolled in a military engineering
+                            occupation, based on high standards of proficiency in each of the four pillars of the RMC
+                            programme.</span>
                     </span></li>
 
-                <li><span class="hoverable" tabindex="0" data-title="Chikhani Award" data-subtitle="RMC · 2020/08"
-                        data-hover="Awarded to the fourth year project group in electrical and computer engineering deemed to have the best project by the members of the Electrical and Computer Engineering Department.">
-                        Chikhani Award | RMC | 2020/08
+                <li><span class="hoverable" tabindex="0" data-title="Chikhani Award" data-subtitle="RMC · Aug 2020">
+                        Chikhani Award | RMC | Aug 2020
+                        <span class="desc">Awarded to the fourth year project group in electrical and computer
+                            engineering deemed to have the best project by the members of the Electrical and Computer
+                            Engineering Department.</span>
                     </span></li>
 
                 <li><span class="hoverable" tabindex="0" data-title="OPEF Undergraduate Scholarship"
-                        data-subtitle="OPEF · 2019/09"
-                        data-hover="Awarded annually to full-time undergraduate students enrolled in CEAB-Accredited programs in the Faculty of Engineering, recognizing outstanding students. Selection is based on academic achievement, demonstrated leadership through participation in professional affairs, volunteer and/or extracurricular activities.">
-                        OPEF Undergraduate Scholarship | OPEF | 2019/09
+                        data-subtitle="OPEF · Sep 2019">
+                        OPEF Undergraduate Scholarship | OPEF | Sep 2019
+                        <span class="desc">Awarded annually to full-time undergraduate students enrolled in
+                            CEAB-Accredited programs in the Faculty of Engineering, recognizing outstanding students.
+                            Selection is based on academic achievement, demonstrated leadership through participation in
+                            professional affairs, volunteer and/or extracurricular activities.</span>
                     </span></li>
 
                 <li><span class="hoverable" tabindex="0"
-                        data-title="Howard B. Ripstein Award of Excellence (Third Year)" data-subtitle="RMC · 2019/09"
-                        data-hover="Awarded to a cadet who has demonstrated excellence in all four pillars of the RMC programme.">
-                        Howard B. Ripstein Award of Excellence | Third Year | RMC | 2019/09
+                        data-title="Howard B. Ripstein Award of Excellence (Third Year)" data-subtitle="RMC · Sep 2019">
+                        Howard B. Ripstein Award of Excellence (Third Year) | RMC | Sep 2019
+                        <span class="desc">Awarded to a cadet who has demonstrated excellence in all four pillars of the
+                            RMC programme.</span>
                     </span></li>
 
                 <li><span class="hoverable" tabindex="0" data-title="Academic Excellence (Third Year)"
-                        data-subtitle="RMC · 2019/09"
-                        data-hover="Awarded to the student who has obtained the highest academic standing in their year.">
-                        Academic Excellence | Third Year | RMC | 2019/09
+                        data-subtitle="RMC · Sep 2019">
+                        Academic Excellence (Third Year) | RMC | Sep 2019
+                        <span class="desc">Awarded to the student who has obtained the highest academic standing in
+                            their year.</span>
                     </span></li>
 
                 <li><span class="hoverable" tabindex="0" data-title="OPEF Undergraduate Scholarship"
-                        data-subtitle="OPEF · 2018/09"
-                        data-hover="Awarded annually to full-time undergraduate students enrolled in CEAB-Accredited programs in the Faculty of Engineering, recognizing outstanding students. Selection is based on academic achievement, demonstrated leadership through participation in professional affairs, volunteer and/or extracurricular activities.">
-                        OPEF Undergraduate Scholarship | OPEF | 2018/09
+                        data-subtitle="OPEF · Sep 2018">
+                        OPEF Undergraduate Scholarship | OPEF | Sep 2018
+                        <span class="desc">Awarded annually to full-time undergraduate students enrolled in
+                            CEAB-Accredited programs in the Faculty of Engineering, recognizing outstanding students.
+                            Selection is based on academic achievement, demonstrated leadership through participation in
+                            professional affairs, volunteer and/or extracurricular activities.</span>
                     </span></li>
 
                 <li><span class="hoverable" tabindex="0" data-title="Academic Excellence (Second Year)"
-                        data-subtitle="RMC · 2018/09"
-                        data-hover="Awarded to the student who has obtained the highest academic standing in their year.">
-                        Academic Excellence | Second Year | RMC | 2018/09
+                        data-subtitle="RMC · Sep 2018">
+                        Academic Excellence (Second Year) | RMC | Sep 2018
+                        <span class="desc">Awarded to the student who has obtained the highest academic standing in
+                            their year.</span>
                     </span></li>
 
                 <li><span class="hoverable" tabindex="0" data-title="Academic Excellence (First Year)"
-                        data-subtitle="RMC · 2017/05"
-                        data-hover="Awarded to the student who has obtained the highest academic standing in their year.">
-                        Academic Excellence | First Year | RMC | 2017/05
+                        data-subtitle="RMC · May 2017">
+                        Academic Excellence (First Year) | RMC | May 2017
+                        <span class="desc">Awarded to the student who has obtained the highest academic standing in
+                            their year.</span>
                     </span></li>
             </ul>
         </section>
@@ -482,29 +620,35 @@
                 <a href="https://github.com/ericjhkim" target="_blank" rel="noopener">GitHub</a>.
             </p>
         </section>
+    </main>
 
-        <!-- Anchored hover card (desktop) -->
-        <div class="hover-card" id="hoverCard" role="tooltip" aria-hidden="true">
-            <div class="hover-card-title" id="hcTitle"></div>
-            <div class="hover-card-subtitle" id="hcSubtitle"></div>
-            <div id="hcBody"></div>
-        </div>
+    <footer>
+        <p>© <span id="year">2026</span> Eric Jihun Kim</p>
+    </footer>
 
-        <!-- Modal (mobile) -->
-        <div class="modal-root" id="hoverModal" aria-hidden="true">
-            <div class="modal-backdrop" id="modalBackdrop"></div>
-            <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
-                aria-describedby="modalBody">
-                <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-                <div class="modal-title" id="modalTitle"></div>
-                <div class="modal-subtitle" id="modalSubtitle"></div>
-                <div class="modal-body" id="modalBody"></div>
-            </div>
+    <!-- Anchored hover card (desktop). Visual duplicate of each item's .desc, so hidden from assistive tech. -->
+    <div class="hover-card" id="hoverCard" aria-hidden="true">
+        <div class="hover-card-title" id="hcTitle"></div>
+        <div class="hover-card-subtitle" id="hcSubtitle"></div>
+        <div id="hcBody"></div>
+    </div>
+
+    <!-- Modal (touch devices) -->
+    <div class="modal-root" id="hoverModal" aria-hidden="true">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+            aria-describedby="modalBody">
+            <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+            <div class="modal-title" id="modalTitle"></div>
+            <div class="modal-subtitle" id="modalSubtitle"></div>
+            <div class="modal-body" id="modalBody"></div>
         </div>
     </div>
 
     <script>
-        // ---------- helpers ----------
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ---------- hover card / modal ----------
         const hoverCard = document.getElementById('hoverCard');
         const hcTitle = document.getElementById('hcTitle');
         const hcSubtitle = document.getElementById('hcSubtitle');
@@ -518,88 +662,84 @@
         const modalSubtitle = document.getElementById('modalSubtitle');
         const modalBody = document.getElementById('modalBody');
 
-        function deviceIsTouchLike() {
-            return window.matchMedia('(hover: none)').matches;
+        const touchQuery = window.matchMedia('(hover: none)');
+        const deviceIsTouchLike = () => touchQuery.matches;
+
+        function descOf(el) {
+            const d = el.querySelector('.desc');
+            return d ? d.textContent.replace(/\s+/g, ' ').trim() : '';
         }
 
-        // ---------- desktop hover card ----------
         function positionCardFor(el) {
             hoverCard.style.visibility = 'hidden';
             hoverCard.style.display = 'block';
 
             const rect = el.getBoundingClientRect();
             const pad = 12;
-            const vw = window.innerWidth;
-            let left = rect.left;
+            const vw = document.documentElement.clientWidth;
             const width = hoverCard.offsetWidth;
+            let left = rect.left;
 
             if (left + width + pad > vw) left = vw - width - pad;
             if (left < pad) left = pad;
 
             hoverCard.style.top = `${window.scrollY + rect.bottom + 6}px`;
-            hoverCard.style.left = `${left}px`;
-
+            hoverCard.style.left = `${window.scrollX + left}px`;
             hoverCard.style.visibility = '';
         }
+
         function showCardFor(el) {
-            if (deviceIsTouchLike()) return; // on touch devices, modal handles it
+            if (deviceIsTouchLike()) return; // touch devices use the modal
             hcTitle.textContent = el.dataset.title || '';
             hcSubtitle.textContent = el.dataset.subtitle || '';
-            hcBody.textContent = el.dataset.hover || '';
+            hcBody.textContent = descOf(el);
             positionCardFor(el);
             hoverCard.classList.add('visible');
-            hoverCard.setAttribute('aria-hidden', 'false');
         }
+
         function hideCard() {
             hoverCard.classList.remove('visible');
             hoverCard.style.display = 'none';
-            hoverCard.setAttribute('aria-hidden', 'true');
         }
 
-        // Attach direct listeners to each hoverable (mouseenter doesn't bubble)
+        let lastFocused = null;
+        function openModal(el) {
+            lastFocused = el;
+            modalTitle.textContent = el.dataset.title || '';
+            modalSubtitle.textContent = el.dataset.subtitle || '';
+            modalBody.textContent = descOf(el);
+            modalRoot.classList.add('open');
+            modalRoot.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            modalClose.focus();
+        }
+
+        function closeModal() {
+            if (!modalRoot.classList.contains('open')) return;
+            modalRoot.classList.remove('open');
+            modalRoot.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            if (lastFocused) lastFocused.focus({ preventScroll: true });
+        }
+
         hoverables.forEach(el => {
             el.addEventListener('mouseenter', () => showCardFor(el));
             el.addEventListener('mouseleave', hideCard);
             el.addEventListener('focus', () => showCardFor(el));
             el.addEventListener('blur', hideCard);
-        });
-
-        // Escape closes desktop card
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') hideCard();
-        });
-
-        // ---------- mobile modal ----------
-        function openModal(el) {
-            modalTitle.textContent = el.dataset.title || '';
-            modalSubtitle.textContent = el.dataset.subtitle || '';
-            modalBody.textContent = el.dataset.hover || '';
-            modalRoot.classList.add('open');
-            modalRoot.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
-        }
-        function closeModal() {
-            modalRoot.classList.remove('open');
-            modalRoot.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-        }
-
-        // Single click to open modal on touch devices; stop nav on first tap
-        hoverables.forEach(el => {
             el.addEventListener('click', (e) => {
-                if (!deviceIsTouchLike()) return; // desktop ignores
+                if (!deviceIsTouchLike()) return;
                 e.preventDefault();
-                e.stopPropagation();
                 openModal(el);
             });
         });
 
         modalBackdrop.addEventListener('click', closeModal);
         modalClose.addEventListener('click', closeModal);
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-
-        // If environment changes (e.g., orientation), reset both UIs
-        window.matchMedia('(hover: none)').addEventListener('change', () => { hideCard(); closeModal(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') { hideCard(); closeModal(); }
+        });
+        touchQuery.addEventListener('change', () => { hideCard(); closeModal(); });
     </script>
 </body>
 
